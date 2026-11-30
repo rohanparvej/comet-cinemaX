@@ -12,8 +12,8 @@
 .forum {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 85% 0%, rgba(214, 195, 90, 0.07), transparent 55%),
-    radial-gradient(ellipse at 0% 30%, rgba(138, 154, 59, 0.07), transparent 55%),
+    radial-gradient(ellipse at 85% 0%, rgb(var(--color-primary-rgb) / 0.07), transparent 55%),
+    radial-gradient(ellipse at 0% 30%, rgb(var(--color-secondary-rgb) / 0.07), transparent 55%),
     var(--color-bg);
 }
 
@@ -94,7 +94,7 @@
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-  color: #0f1a0c;
+  color: var(--color-on-primary);
   font-weight: 500;
 }
 
@@ -134,7 +134,7 @@
 
 .forum-tab.is-active {
   background: var(--color-primary);
-  color: #0f1a0c;
+  color: var(--color-on-primary);
 }
 
 .forum-filters {
@@ -253,7 +253,7 @@
 
 .forum-button:hover:not(:disabled) {
   background: var(--color-primary);
-  color: #0f1a0c;
+  color: var(--color-on-primary);
 }
 
 .forum-button:disabled {
@@ -309,14 +309,14 @@
   align-self: flex-start;
   overflow: hidden;
   border-radius: 6px;
-  background: linear-gradient(160deg, #d6c35a, #4a4a12);
+  background: linear-gradient(160deg, var(--tone-1a), var(--tone-1b));
 }
 
 .forum-movie__letter {
   font-family: var(--font-heading);
   font-style: italic;
   font-size: 2.2rem;
-  color: #0f1a0c;
+  color: var(--color-on-primary);
 }
 
 .forum-movie__img {

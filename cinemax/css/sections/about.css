@@ -21,7 +21,7 @@
   z-index: -1;
   width: 60%;
   height: 60%;
-  background: radial-gradient(ellipse at center, rgba(214, 195, 90, 0.08), transparent 70%);
+  background: radial-gradient(ellipse at center, rgb(var(--color-primary-rgb) / 0.08), transparent 70%);
   pointer-events: none;
 }
 
@@ -88,7 +88,7 @@
   }
 }
 
-/* The two text blocks (Halloween + About Cinemax) */
+/* The two text blocks (seasonal intro + About Cinemax) */
 .about__text {
   display: flex;
   flex-direction: column;
@@ -119,9 +119,12 @@
   opacity: 0.8;
 }
 
-/* Floating emojis sit behind the text now that there is more of it */
+/* Seasonal ornaments float ABOVE the content (so cards never hide them).
+   The layer reaches into the section's bottom padding so one pair can sit
+   in the empty strip under the cards, and the other pair beside the title. */
 .about .event-animation {
-  z-index: 0;
+  inset: 0 0 calc(var(--space-4) * -1) 0;
+  z-index: 2;
 }
 
 .about__header,
@@ -129,12 +132,6 @@
 .about__highlights {
   position: relative;
   z-index: 1;
-}
-
-@media (max-width: 899px) {
-  .about .halloween-item {
-    opacity: 0.4;
-  }
 }
 
 /* Cards: one column on phones, two from tablets up */

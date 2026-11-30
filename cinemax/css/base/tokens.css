@@ -4,18 +4,35 @@
    ========================================================== */
 
 :root {
-  /* Brand palette (olive green + soft yellow). Swap these to re-theme. */
-  --color-primary: #d6c35a;      /* soft yellow */
-  --color-secondary: #8a9a3b;    /* olive */
+  /* Holiday palette: evergreen night, cranberry red, frosty blue.
+     The "-rgb" twins let CSS write translucent versions of the same
+     colours (rgb(var(--color-primary-rgb) / 0.2)), so the whole site
+     re-themes from this block alone. Keep each pair in sync. */
+  --color-primary: #e5646b;      /* cranberry red */
+  --color-primary-rgb: 229 100 107;
+  --color-secondary: #7fbbe6;    /* frost blue */
+  --color-secondary-rgb: 127 187 230;
 
-  /* Surfaces (dark theme) */
-  --color-bg: #0b0f0a;
-  --color-surface: #121a11;
+  /* Surfaces (dark evergreen theme) */
+  --color-bg: #071a14;
+  --color-bg-rgb: 7 26 20;
+  --color-surface: #0e2c22;
+  --color-deep: #14503a;         /* deep pine, for empty-image backdrops */
   --color-border: rgba(255, 255, 255, 0.08);
 
   /* Text */
-  --color-text: #eef0e4;
-  --color-text-muted: #9ca593;
+  --color-text: #eef4f2;         /* snow */
+  --color-text-muted: #9db3ac;
+  --color-on-primary: #0a1511;   /* dark text for use on bright fills */
+  --color-on-primary-rgb: 10 21 17;
+
+  /* Placeholder poster / poll colours (cycled): red, pine, frost, gold, mint.
+     "a" is the bright end (dark text sits on it), "b" the deep end. */
+  --tone-1a: #e5646b; --tone-1b: #5a1a22;
+  --tone-2a: #5fb88f; --tone-2b: #123d2c;
+  --tone-3a: #8cc4ea; --tone-3b: #1c4566;
+  --tone-4a: #e8c872; --tone-4b: #5a4514;
+  --tone-5a: #a7d8c3; --tone-5b: #1f4a3c;
 
   /* Type */
   --font-heading: "Fraunces", Georgia, serif;

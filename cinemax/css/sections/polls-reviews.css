@@ -22,7 +22,7 @@
   z-index: -1;
   width: 70%;
   height: 60%;
-  background: radial-gradient(ellipse at center, rgba(138, 154, 59, 0.12), transparent 70%);
+  background: radial-gradient(ellipse at center, rgb(var(--color-secondary-rgb) / 0.12), transparent 70%);
   pointer-events: none;
 }
 
@@ -119,11 +119,11 @@
   /* No lift/move on hover: a button that moves away from the pointer makes it flicker */
   background-color: var(--color-primary);
   color: var(--color-bg);
-  box-shadow: 0 7px 20px rgba(214, 195, 90, 0.2);
+  box-shadow: 0 7px 20px rgb(var(--color-primary-rgb) / 0.2);
 }
 
 .polls-reviews__button:active:not(:disabled) {
-  box-shadow: 0 3px 10px rgba(214, 195, 90, 0.14);
+  box-shadow: 0 3px 10px rgb(var(--color-primary-rgb) / 0.14);
 }
 
 .polls-reviews__button:disabled {
@@ -143,7 +143,7 @@
   background: linear-gradient(100deg, var(--color-primary), var(--color-secondary));
   filter: brightness(1.12);
   color: var(--color-bg);
-  box-shadow: 0 8px 24px rgba(138, 154, 59, 0.25);
+  box-shadow: 0 8px 24px rgb(var(--color-secondary-rgb) / 0.25);
 }
 
 .polls-reviews__button--ghost {
@@ -153,9 +153,9 @@
 
 .polls-reviews__button--ghost:hover:not(:disabled) {
   border-color: var(--color-primary);
-  background: rgba(214, 195, 90, 0.07);
+  background: rgb(var(--color-primary-rgb) / 0.07);
   color: var(--color-primary);
-  box-shadow: 0 6px 18px rgba(214, 195, 90, 0.1);
+  box-shadow: 0 6px 18px rgb(var(--color-primary-rgb) / 0.1);
 }
 
 .polls-reviews__button--small {
@@ -197,10 +197,10 @@
   background: linear-gradient(160deg, var(--tone-a), var(--tone-b));
 }
 
-.poll:nth-child(4n + 1) { --tone-a: #d6c35a; --tone-b: #4a4a12; }
-.poll:nth-child(4n + 2) { --tone-a: #8a9a3b; --tone-b: #1f2d12; }
-.poll:nth-child(4n + 3) { --tone-a: #e6d98a; --tone-b: #6b7a24; }
-.poll:nth-child(4n + 4) { --tone-a: #a3b04a; --tone-b: #17240e; }
+.poll:nth-child(4n + 1) { --tone-a: var(--tone-1a); --tone-b: var(--tone-1b); }
+.poll:nth-child(4n + 2) { --tone-a: var(--tone-2a); --tone-b: var(--tone-2b); }
+.poll:nth-child(4n + 3) { --tone-a: var(--tone-3a); --tone-b: var(--tone-3b); }
+.poll:nth-child(4n + 4) { --tone-a: var(--tone-4a); --tone-b: var(--tone-4b); }
 
 .poll__thumb-img {
   width: 100%;
@@ -217,7 +217,7 @@
   font-family: var(--font-heading);
   font-style: italic;
   font-size: 2.25rem;
-  color: rgba(15, 26, 12, 0.8);
+  color: rgb(var(--color-on-primary-rgb) / 0.8);
 }
 
 .poll__body {
@@ -511,5 +511,5 @@
 
 .reviews__all:hover {
   background: var(--color-primary);
-  color: #0f1a0c;
+  color: var(--color-on-primary);
 }

@@ -1,0 +1,122 @@
+/* ==========================================================
+   HOLIDAY ANIMATION COMPONENT
+   Easily swappable event animation component.
+   Place inside css/components/
+
+   The ornaments are layered ABOVE the page content (so cards
+   can never hide them) and are parked in areas that are always
+   empty: beside the header and in the strip under the content.
+   ========================================================== */
+
+.event-animation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.holiday-item {
+  position: absolute;
+  font-size: 1.75rem;
+  line-height: 1;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 12px rgb(var(--color-secondary-rgb) / 0.4));
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Snowflake: slow spin and bob */
+.holiday-item--snowflake {
+  top: 0.75rem;
+  right: 1rem;
+  animation-name: drift-snowflake;
+  animation-duration: 9s;
+}
+
+/* Tree: gentle pulse with a warm glow */
+.holiday-item--tree {
+  top: 0.25rem;
+  right: 4.25rem;
+  animation-name: pulse-tree;
+  animation-duration: 5s;
+  animation-delay: 1s;
+}
+
+/* Gift: soft bob */
+.holiday-item--gift {
+  bottom: 0.5rem;
+  right: 1rem;
+  animation-name: bob-gift;
+  animation-duration: 6s;
+  animation-delay: 2s;
+}
+
+/* Sparkle: twinkle */
+.holiday-item--sparkle {
+  bottom: 0.65rem;
+  right: 4.5rem;
+  animation-name: twinkle;
+  animation-duration: 4s;
+  animation-delay: 0.5s;
+}
+
+/* Wider screens: the header's right side is a big empty space */
+@media (min-width: 900px) {
+  .holiday-item {
+    font-size: 2.25rem;
+  }
+
+  .holiday-item--snowflake { top: 1.25rem; right: 6%; }
+  .holiday-item--tree      { top: 2.75rem; right: 14%; }
+  .holiday-item--gift      { bottom: 0.75rem; right: 8%; }
+  .holiday-item--sparkle   { bottom: 1rem; right: 16%; }
+}
+
+@keyframes drift-snowflake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-10px, 8px) rotate(180deg);
+  }
+}
+
+@keyframes pulse-tree {
+  0%, 100% {
+    transform: scale(1) rotate(-3deg);
+    filter: drop-shadow(0 4px 12px rgb(var(--color-secondary-rgb) / 0.3));
+  }
+  50% {
+    transform: scale(1.12) rotate(3deg);
+    filter: drop-shadow(0 6px 20px rgb(var(--color-primary-rgb) / 0.6));
+  }
+}
+
+@keyframes bob-gift {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .event-animation,
+  .holiday-item {
+    animation: none !important;
+  }
+}

@@ -45,7 +45,7 @@
 .featured__bg--empty {
   background:
     radial-gradient(ellipse at 75% 25%, var(--color-secondary) 0%, transparent 55%),
-    radial-gradient(ellipse at 20% 80%, #2f3d14 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, var(--color-deep) 0%, transparent 60%),
     var(--color-surface);
   opacity: 0.85;
 }
@@ -57,8 +57,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, var(--color-bg) 4%, rgba(11, 15, 10, 0.35) 55%, rgba(11, 15, 10, 0.7) 100%),
-    linear-gradient(to right, rgba(11, 15, 10, 0.7), transparent 70%);
+    linear-gradient(to top, var(--color-bg) 4%, rgb(var(--color-bg-rgb) / 0.35) 55%, rgb(var(--color-bg-rgb) / 0.7) 100%),
+    linear-gradient(to right, rgb(var(--color-bg-rgb) / 0.7), transparent 70%);
 }
 
 .featured__inner {
@@ -114,8 +114,8 @@
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(138, 154, 59, 0.6); }
-  50%      { box-shadow: 0 0 0 8px rgba(138, 154, 59, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--color-secondary-rgb) / 0.6); }
+  50%      { box-shadow: 0 0 0 8px rgb(var(--color-secondary-rgb) / 0); }
 }
 
 .featured__title {
@@ -155,7 +155,7 @@
   position: relative;
   padding: var(--space-4) 0 calc(var(--space-4) * 1.5);
   background:
-    radial-gradient(ellipse 60% 70% at 15% 0%, rgba(138, 154, 59, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 15% 0%, rgb(var(--color-secondary-rgb) / 0.12), transparent 70%),
     var(--color-bg);
 }
 
@@ -238,7 +238,7 @@
 .lineup__arrow:hover:not(:disabled) {
   border-color: var(--color-primary);
   color: var(--color-primary);
-  background: rgba(214, 195, 90, 0.08);
+  background: rgb(var(--color-primary-rgb) / 0.08);
 }
 
 .lineup__arrow:disabled {
@@ -257,7 +257,7 @@
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--space-3);
   scrollbar-width: thin;
-  scrollbar-color: rgba(214, 195, 90, 0.35) transparent;
+  scrollbar-color: rgb(var(--color-primary-rgb) / 0.35) transparent;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -326,9 +326,9 @@
 }
 
 .poster--shortlisted .poster__frame {
-  border-color: rgba(214, 195, 90, 0.55);
-  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(214, 195, 90, 0.12),
-    0 0 40px -10px rgba(214, 195, 90, 0.25);
+  border-color: rgb(var(--color-primary-rgb) / 0.55);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgb(var(--color-primary-rgb) / 0.12),
+    0 0 40px -10px rgb(var(--color-primary-rgb) / 0.25);
 }
 
 .poster:hover .poster__frame {
@@ -341,7 +341,7 @@
   content: "";
   position: absolute;
   inset: 55% 0 0;
-  background: linear-gradient(to top, rgba(11, 15, 10, 0.55), transparent);
+  background: linear-gradient(to top, rgb(var(--color-bg-rgb) / 0.55), transparent);
   pointer-events: none;
 }
 
@@ -383,14 +383,14 @@
   font-size: clamp(1.2rem, 2.4vw, 1.8rem);
   line-height: 1.1;
   text-align: center;
-  color: #0f1a0c;
+  color: var(--color-on-primary);
 }
 
-.poster:nth-child(5n + 1) { --tone-a: #d6c35a; --tone-b: #4a4a12; }
-.poster:nth-child(5n + 2) { --tone-a: #8a9a3b; --tone-b: #1f2d12; }
-.poster:nth-child(5n + 3) { --tone-a: #e6d98a; --tone-b: #6b7a24; }
-.poster:nth-child(5n + 4) { --tone-a: #a3b04a; --tone-b: #17240e; }
-.poster:nth-child(5n + 5) { --tone-a: #cdbd6a; --tone-b: #3a4a1a; }
+.poster:nth-child(5n + 1) { --tone-a: var(--tone-1a); --tone-b: var(--tone-1b); }
+.poster:nth-child(5n + 2) { --tone-a: var(--tone-2a); --tone-b: var(--tone-2b); }
+.poster:nth-child(5n + 3) { --tone-a: var(--tone-3a); --tone-b: var(--tone-3b); }
+.poster:nth-child(5n + 4) { --tone-a: var(--tone-4a); --tone-b: var(--tone-4b); }
+.poster:nth-child(5n + 5) { --tone-a: var(--tone-5a); --tone-b: var(--tone-5b); }
 
 /* "Shortlisted" / "Upcoming" tag in the corner */
 .poster__badge {
@@ -405,14 +405,14 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text);
-  background: rgba(11, 15, 10, 0.7);
+  background: rgb(var(--color-bg-rgb) / 0.7);
   border: 1px solid var(--color-border);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
 .poster--shortlisted .poster__badge {
-  color: #0f1a0c;
+  color: var(--color-on-primary);
   background: var(--color-primary);
   border-color: var(--color-primary);
 }

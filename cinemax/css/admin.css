@@ -595,7 +595,7 @@
 }
 
 .admin-switch input:checked + .admin-switch__track {
-  background: rgba(214, 195, 90, 0.25);
+  background: rgb(var(--color-primary-rgb) / 0.25);
   border-color: var(--color-primary);
 }
 
